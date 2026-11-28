@@ -7,6 +7,30 @@
   <meta name="theme-color" content="#0f0f0f">
   <meta name="description" content="SupDog · Authentic street-style hot dogs, loaded nachos & signature drinks · Grapevine & Fort Worth, TX">
 
+  <!-- ==================== 🍎 PWA / APP ICONS ==================== -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SupDog">
+  <meta name="application-name" content="SupDog">
+
+  <!-- iOS icon -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <!-- Android / browser favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+  <link rel="shortcut icon" href="icons/favicon.ico">
+
+  <!-- Open Graph (para cuando compartes el link) -->
+  <meta property="og:title" content="SUPDOG · Authentic Street Style Dogs">
+  <meta property="og:description" content="Hand-crafted street dogs · Grapevine & Fort Worth, TX">
+  <meta property="og:image" content="icons/icon-512x512.png">
+  <meta property="og:type" content="website">
+  <!-- ============================================================ -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1620,6 +1644,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 });
+
+/* ============ 🍎 PWA SERVICE WORKER ============ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW register failed:', err));
+  });
+}
 </script>
 
 </body>
