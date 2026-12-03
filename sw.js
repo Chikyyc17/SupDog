@@ -1,4 +1,4 @@
-const CACHE_NAME = 'supdog-v1';
+const CACHE_NAME = 'supdog-v2';
 const urlsToCache = [
   '/',
   '/index.html',
